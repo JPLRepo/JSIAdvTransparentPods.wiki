@@ -46,5 +46,3 @@ A capsule properly designed for transparency must fit these criteria:
 * You can specify transforms for internal windows in the transparentTransforms field and have their shaders swapped the same as the external windows.      
 * The transparentTransforms field needs to be specified, or the windows will not properly switch to opaque if the user turns OFF the Transparent Pod feature via the right-click menu.   
 * You need to add a copy of your external mesh onto your IVA with gaps in this mesh where you want your windows or where you want the user to see into your IVA from the outside. This mesh must be assigned the DepthShader in Unity 5 and exported as part of your IVA model.   
-
-
