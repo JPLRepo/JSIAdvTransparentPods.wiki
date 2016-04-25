@@ -1,0 +1,50 @@
+Warning: This module is still being developed.
+
+This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside. It is now supplied as a seperate DLL and download/install option to the full RPM package. This is so that you can choose to only use the JSIAdvTransparentPods without having to install all of the rest of RPM or vice versa.   
+
+The changes from the old module have resulted in greater performance but still come at a cost. This module will work alongside the new KSP 1.1+ Stock IVA overlay feature, when the stock feature is turned on JSIAdvTransparentPod switches itself off and switches itself back on again when the stock feature is turned off.   
+The advantages of using this module over the stock overlay feature are:   
+* Any part/s with this module configured will ALWAYS show their IVA(unless the user toggles it to OFF or AUTO mode).   
+* Through the LoadedInactive setting, IVAs will show for ALL loaded parts that have JSIAdvTransparentPod module, not just the active vessel (stock feature only turns on all the IVAs on the active vessel). 
+* You can configure and swap shaders on the windows so they appear trasparent or opaque and you can have windo-like shaders and see the internals (stock feature does not allow this).   
+
+This module also comes with a config file located in /GameData/JSI/JSIAdvTransparentPods/Plugins/Config.cfg It has two global parameters:
+* DebugLogging - Will turn on some log debug messages if set to true (with a big performance hit).
+* LoadedInactive - If set to True will turn on JSIAdvTransparentPod functionality for all loaded vessels (not just the active vessel). If set to False JSIAdvTransparentPod will only function on configured parts that are part of the active vessel. Planned development (future versions) - add a GUI to allow toggling of these parameters in game, but for now they must be set manually before starting the game.
+
+The module strictly speaking requires no configuration:   
+`
+MODULE
+{
+    name = JSITransparentPod
+}
+`
+
+There are several optional parameters to control its auxiliary function -:   
+* transparentTransforms -- A '|'-separated list of transforms that need to have their shader changed. This list is empty by default, if you give no transform names, no shader flipping will be performed.   
+* transparentShaderName -- The shader to substitute. Defaults to "Transparent/Specular".   
+* opaqueShaderName -- Empty by default. If this is given, instead of restoring the original shaders when the pod needs to go to a non-transparent shader, the given named shader will be used.   
+* restoreShadersOnIVA -- Defaults to true. If true, shaders changed by transparentTransforms will be returned to original state when the user goes IVA.   
+* disableLoadingInEditor -- Defaults to false. If true, pod transparency is disabled in the VAB and SPH. Note that this can lead to odd looking parts in the editor, so it should not be used unless it provides a significant performance improvement.   
+* transparentPodSetting -- Defaults to 'ON'. Other valid options are 'OFF' and 'AUTO'. Controls the behavior of transparent pods in the editor and during flight; can be changed in the editor and in flight by right-clicking the part.   
+* distanceToCameraThreshold -- Defaults to 50 and a maximum range of 200. Determines the distance from the camera to an inactive vessel at which point RPM stops drawing the IVA.   
+
+The last three settings are performance tuning options. disableLoadingInEditor is a big-hammer approach that outright disables the transparency feature in the VAB (or SPH) to help computers that are having a difficult time rendering transparent pods. It has to be set per-pod, although there is the Module Manager patch JSI/RPMPodPatches/DisableTransparencyInEditor.cfg.noload can be used to automatically apply the setting to every pod - simply remove the ".noload" from the end of the name.   
+
+transparentPodSetting is a three-way option that can be changed in-game to adjust behavior of transparent pods. When set to 'ON' (the default), transparent pods automatically render their IVA any time they are closer than the distance in distanceToCameraThreshold (in meters). When the pod setting is 'AUTO', transparent pods are shown whenever the mouse hovers over the pod, or when the pod is the reference part of the current craft. When set to 'OFF', transparent pods are not rendered. These options apply per-part, so you can select certain parts to always render (like high-visibility cupolas), while other parts can be set to 'AUTO' or 'OFF' as you see fit.   
+   
+Other caveats:
+
+Having sfr's original transparent pod module or the old JSITransparentPod module installed and configured on any objects within your world will cause visual artifacts.     
+   
+A capsule properly designed for transparency must fit these criteria:   
+   
+* IVA and the outer model should match up strictly, which is apparently not the case for most pods. Props should not poke through the walls. (Unless they're using JSISelectivelyVisibleProp, at least.)      
+* Props should not contain flat mesh colliders -- such objects when seen with a world-space camera cause Unity to spam error messages and cause a sharp drop in performance.      
+* External windows must be specified as a transform of their own, so that their transparency can be manipulated if you so desire.      
+* Windows must appear transparent (at least partially, or there's no point) with one shader and opaque with another shader. For example, they can have a texture with an alpha layer on the windows, and use KSP/Diffuse for opaque state while using KSP/Alpha/Translucent for transparent state. You can pick any pair of shaders, or even use one shader for transparent state and multiple others for opaque state, as long as this condition is satisfied, though.   
+* You can specify transforms for internal windows in the transparentTransforms field and have their shaders swapped the same as the external windows.      
+* The transparentTransforms field needs to be specified, or the windows will not properly switch to opaque if the user turns OFF the Transparent Pod feature via the right-click menu.   
+* You need to add a copy of your external mesh onto your IVA with gaps in this mesh where you want your windows or where you want the user to see into your IVA from the outside. This mesh must be assigned the DepthShader in Unity 5 and exported as part of your IVA model.   
+
+
