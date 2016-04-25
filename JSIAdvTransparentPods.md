@@ -9,8 +9,8 @@ The advantages of using this module over the stock overlay feature are:
 * You can configure and swap shaders on the windows so they appear trasparent or opaque and you can have windo-like shaders and see the internals (stock feature does not allow this).   
 
 This module also comes with a config file located in /GameData/JSI/JSIAdvTransparentPods/Plugins/Config.cfg It has two global parameters:
-* DebugLogging - Will turn on some log debug messages if set to true (with a big performance hit).
-* LoadedInactive - If set to True will turn on JSIAdvTransparentPod functionality for all loaded vessels (not just the active vessel). If set to False JSIAdvTransparentPod will only function on configured parts that are part of the active vessel. Planned development (future versions) - add a GUI to allow toggling of these parameters in game, but for now they must be set manually before starting the game.
+* **DebugLogging** - Will turn on some log debug messages if set to true (with a big performance hit).
+* **LoadedInactive** - If set to True will turn on JSIAdvTransparentPod functionality for all loaded vessels (not just the active vessel). If set to False JSIAdvTransparentPod will only function on configured parts that are part of the active vessel. Planned development (future versions) - add a GUI to allow toggling of these parameters in game, but for now they must be set manually before starting the game.
 
 The module strictly speaking requires no configuration:   
 `
@@ -21,13 +21,13 @@ MODULE
 `
 
 There are several optional parameters to control its auxiliary function -:   
-* transparentTransforms -- A '|'-separated list of transforms that need to have their shader changed. This list is empty by default, if you give no transform names, no shader flipping will be performed.   
-* transparentShaderName -- The shader to substitute. Defaults to "Transparent/Specular".   
-* opaqueShaderName -- Empty by default. If this is given, instead of restoring the original shaders when the pod needs to go to a non-transparent shader, the given named shader will be used.   
-* restoreShadersOnIVA -- Defaults to true. If true, shaders changed by transparentTransforms will be returned to original state when the user goes IVA.   
-* disableLoadingInEditor -- Defaults to false. If true, pod transparency is disabled in the VAB and SPH. Note that this can lead to odd looking parts in the editor, so it should not be used unless it provides a significant performance improvement.   
-* transparentPodSetting -- Defaults to 'ON'. Other valid options are 'OFF' and 'AUTO'. Controls the behavior of transparent pods in the editor and during flight; can be changed in the editor and in flight by right-clicking the part.   
-* distanceToCameraThreshold -- Defaults to 50 and a maximum range of 200. Determines the distance from the camera to an inactive vessel at which point RPM stops drawing the IVA.   
+* **transparentTransforms** -- A '|'-separated list of transforms that need to have their shader changed. This list is empty by default, if you give no transform names, no shader flipping will be performed.   
+* **transparentShaderName** -- The shader to substitute. Defaults to "Transparent/Specular".   
+* **opaqueShaderName** -- Empty by default. If this is given, instead of restoring the original shaders when the pod needs to go to a non-transparent shader, the given named shader will be used.   
+* **restoreShadersOnIVA** -- Defaults to true. If true, shaders changed by transparentTransforms will be returned to original state when the user goes IVA.   
+* **disableLoadingInEditor** -- Defaults to false. If true, pod transparency is disabled in the VAB and SPH. Note that this can lead to odd looking parts in the editor, so it should not be used unless it provides a significant performance improvement.   
+* **transparentPodSetting** -- Defaults to 'ON'. Other valid options are 'OFF' and 'AUTO'. Controls the behavior of transparent pods in the editor and during flight; can be changed in the editor and in flight by right-clicking the part.   
+* **distanceToCameraThreshold** -- Defaults to 50 and a maximum range of 200. Determines the distance from the camera to an inactive vessel at which point RPM stops drawing the IVA.   
 
 The last three settings are performance tuning options. disableLoadingInEditor is a big-hammer approach that outright disables the transparency feature in the VAB (or SPH) to help computers that are having a difficult time rendering transparent pods. It has to be set per-pod, although there is the Module Manager patch JSI/RPMPodPatches/DisableTransparencyInEditor.cfg.noload can be used to automatically apply the setting to every pod - simply remove the ".noload" from the end of the name.   
 
