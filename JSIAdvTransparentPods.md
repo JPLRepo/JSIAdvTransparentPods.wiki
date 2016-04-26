@@ -1,4 +1,5 @@
-Warning: This module is still being developed.
+**Warnings**: This module is still being developed.     
+**Having sfr's original transparent pod module or the old RasterPropMonitor JSITransparentPod module installed and configured on any objects within your world will cause visual artifacts.**     
 
 This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside. It is now supplied as a seperate DLL and download/install option to the full RPM package. This is so that you can choose to only use the JSIAdvTransparentPods without having to install all of the rest of RPM or vice versa.   
 
