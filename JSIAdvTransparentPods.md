@@ -1,17 +1,17 @@
 **Warnings**: This module is still being developed.     
 **Having sfr's original transparent pod module or the old RasterPropMonitor JSITransparentPod module installed and configured on any objects within your world will cause visual artifacts.**     
 
-This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside. It is now supplied as a seperate DLL and download/install option to the full RPM package. This is so that you can choose to only use the JSIAdvTransparentPods without having to install all of the rest of RPM or vice versa.   
+This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside. It is now supplied as a separate DLL and download/install option to the full RPM package. This is so that you can choose to only use the JSIAdvTransparentPods without having to install all of the rest of RPM or vice versa.   
 
 The changes from the old module have resulted in greater performance but still come at a cost. This module will work alongside the new KSP 1.1+ Stock IVA overlay feature, when the stock feature is turned on JSIAdvTransparentPod switches itself off and switches itself back on again when the stock feature is turned off.   
 The advantages of using this module over the stock overlay feature are:   
 * Any part/s with this module configured will ALWAYS show their IVA(unless the user toggles it to OFF or AUTO mode).   
 * Through the LoadedInactive setting, IVAs will show for ALL loaded parts that have JSIAdvTransparentPod module, not just the active vessel (stock feature only turns on all the IVAs on the active vessel). 
-* You can configure and swap shaders on the windows so they appear trasparent or opaque and you can have windo-like shaders and see the internals (stock feature does not allow this).   
+* You can configure and swap shaders on the windows so they appear transparent or opaque and you can have window-like shaders and see the internals (stock feature does not allow this).   
 
 This module also comes with a config file located in /GameData/JSI/JSIAdvTransparentPods/Plugins/Config.cfg It has two global parameters:
 * **DebugLogging** - Will turn on some log debug messages if set to true (with a big performance hit).
-* **LoadedInactive** - If set to True will turn on JSIAdvTransparentPod functionality for all loaded vessels (not just the active vessel). If set to False JSIAdvTransparentPod will only function on configured parts that are part of the active vessel. Planned development (future versions) - add a GUI to allow toggling of these parameters in game, but for now they must be set manually before starting the game.
+* **LoadedInactive** - If set to True it will turn on JSIAdvTransparentPod functionality for all loaded vessels (not just the active vessel). If set to False JSIAdvTransparentPod will only function on configured parts that are part of the active vessel. Planned development (future versions) - add a GUI to allow toggling of these parameters in game, but for now they must be set manually before starting the game.
 
 The module strictly speaking requires no configuration:   
 `
