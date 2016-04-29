@@ -21,6 +21,17 @@ MODULE
 }
 `
 
+ModuleManager configuration (example):   
+`      
+@PART[CRY-0300Freezer]:FOR[DeepFreeze]:NEEDS[JSIAdvTransparentPods]    
+{      
+	MODULE      
+	{      
+		name = JSIAdvTransparentPod	      				
+	}      
+}      
+`   
+
 There are several optional parameters to control its auxiliary function -:   
 * **transparentTransforms** -- A '|'-separated list of transforms that need to have their shader changed. This list is empty by default, if you give no transform names, no shader flipping will be performed.   
 * **transparentShaderName** -- The shader to substitute. Defaults to "Transparent/Specular".   
