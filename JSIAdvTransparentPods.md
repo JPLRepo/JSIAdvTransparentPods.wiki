@@ -17,7 +17,7 @@ The module strictly speaking requires no configuration:
 `
 MODULE
 {
-    name = JSITransparentPod
+    name = JSIAdvTransparentPod
 }
 `
 
