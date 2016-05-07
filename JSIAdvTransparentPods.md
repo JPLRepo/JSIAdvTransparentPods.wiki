@@ -14,22 +14,22 @@ This module also comes with a config file located in /GameData/JSI/JSIAdvTranspa
 * **LoadedInactive** - If set to True it will turn on JSIAdvTransparentPod functionality for all loaded vessels (not just the active vessel). If set to False JSIAdvTransparentPod will only function on configured parts that are part of the active vessel. Planned development (future versions) - add a GUI to allow toggling of these parameters in game, but for now they must be set manually before starting the game.
 
 The module strictly speaking requires no configuration:   
-`
-MODULE
-{
-    name = JSIAdvTransparentPod
-}
-`
+`   
+MODULE   
+{   
+    name = JSIAdvTransparentPod   
+}   
+`   
 
 ModuleManager configuration (example):   
 `      
-@PART[CRY-0300Freezer]:FOR[DeepFreeze]:NEEDS[JSIAdvTransparentPods]    
-{      
-	MODULE      
-	{      
-		name = JSIAdvTransparentPod	      				
-	}      
-}      
+@PART[CRY-0300Freezer]:FOR[DeepFreeze]:NEEDS[JSIAdvTransparentPods]       
+{         
+	MODULE         
+	{         
+		name = JSIAdvTransparentPod	         				
+	}         
+}         
 `   
 
 There are several optional parameters to control its auxiliary function -:   
@@ -61,3 +61,103 @@ A capsule properly designed for transparency must fit these criteria:
 * The transparentTransforms field needs to be specified, or the windows will not properly switch to opaque if the user turns OFF the Transparent Pod feature via the right-click menu.   
 * You need to add a copy of your external mesh onto your IVA with gaps in this mesh where you want your windows or where you want the user to see into your IVA from the outside. This mesh must be assigned the DepthShader in Unity 5 and exported as part of your IVA model.   
 * With two new variables, transparentPodDepthMaskShaderTransform and stockOverlayDepthMaskShaderTransform, you can create two seperate parent/children objects within your internal that have DepthMask shaders. See the details above for each field. With this ability you can say define a depthmask set of meshes parented by transparentPodDepthMaskShaderTransform that only have cut-outs where Windows are in your external model. This means the internal will only be visible through windows and when you toggle transparent pod mode on/off or the stock overlay mode on/off you will only ever be able to see through this depthmask meshes. If you define a set of meshes parented by stockOverlayDepthMaskShaderTransform then these meshes will be enabled/disabled when you turn the Stock Overlay feature on and off (and any meshes in transparentPodDepthMaskShaderTransform will be alternatively toggled on and off). This allows you to provide a more open-cut visible view into the Internal of the part when the user toggles the Stock Overlay feature on/off.   
+
+**Example:**   
+A Part with a Stock (wide opening) DepthShader Overlay mesh.   
+![](http://i.imgur.com/FJQSsPY.png)   
+This Overlay has a Parent Transform Name of: CRY-5000Internal_Stock_DM_Overlay 
+This Overlay can be exported as Part of the Internal Model and no further config file is required for this Overlay to operate as a stock and transparent pod overlay.   
+You can also export this Overlay as a Separate Mu file model. In this case it has been given the same name as the parent transform:CRY-5000Internal_Stock_DM_Overlay   
+In the config file you can specify it as a second model for the internal config file:
+```
+INTERNAL
+{
+	// Kerbal Space Program - InternalModule Config
+    // The CRY-5000 Internal module. - 4 kerbal capacity with 50 units of Glykerol on-board.
+	// Requires DeepFreeze mod to be installed
+	// This is the standard config file of the internals (with no RasterPropMonitor installed)
+	
+	name = Cry-5000Internals
+	MODEL
+	{
+		model = PlanetaryBaseInc/ModSupport/Parts/DeepFreeze/Spaces/Cry-5000Internals/Cry-5000Internals		
+	}
+	MODEL
+	{		
+		model = PlanetaryBaseInc/ModSupport/Parts/DeepFreeze/Spaces/Cry-5000Internals/CRY-5000Internal_Stock_DM_Overlay
+	}
+	MODULE
+	{
+		name = InternalSeat
+		seatTransformName = Seat1
+		portraitCameraName = Cam1
+		allowCrewHelmet = false
+	}
+	MODULE
+	{
+		name = InternalSeat
+		seatTransformName = Seat2
+		portraitCameraName = Cam2
+		allowCrewHelmet = false
+	}
+	MODULE
+	{
+		name = InternalSeat
+		seatTransformName = Seat3
+		portraitCameraName = Cam3
+		allowCrewHelmet = false
+	}
+	MODULE
+	{
+		name = InternalSeat
+		seatTransformName = Seat4
+		portraitCameraName = Cam4
+		allowCrewHelmet = false
+	}	
+}
+```
+   
+I can also create a Second Mesh DepthShader overlay model like so:   
+![](http://i.imgur.com/qcpu5k4.png)   
+This overlay has a parent Transform name of: CRY-5000Internal_JSIATP_DM_Overlay      
+I can export this as a separate model and add it as a second Overlay to the Internal ONLY if JSIAdvTransparentPods is installed by specifying a Module Manager config file:    
+```
+@INTERNAL[Cry-5000Internals]:FOR[PlanetarySurfaceStructures]:NEEDS[JSIAdvTransparentPods]
+{	
+	MODEL
+	{		
+		model = PlanetaryBaseInc/ModSupport/Parts/DeepFreeze/Spaces/Cry-5000Internals/CRY-5000Internal_JSIATP_DM_Overlay
+	}
+}
+```     
+   
+In this way I will have my Internal model, a OVerlay for Stock processing and an overlay for TransparentPods Processing.    
+In the Part Config File where I specify the JSIAdvTransparentPods partmodule I add the parameters like this:   
+```
+@PART[CRY-5000Freezer]:FOR[PlanetarySurfaceStructures]:NEEDS[JSIAdvTransparentPods]
+{	
+	@MODULE[DeepFreezer]	
+	MODULE
+	{
+		name = JSIAdvTransparentPod
+        transparentPodSetting = OFF
+		transparentTransforms = windowLeft|windowRight
+		transparentShaderName = KSP/Alpha/Translucent Specular
+		transparentPodDepthMaskShaderTransform = CRY-5000Internal_JSIATP_DM_Overlay	
+		stockOverlayDepthMaskShaderTransform = CRY-5000Internal_Stock_DM_Overlay
+		combineDepthMaskShaders = false
+	}
+}
+```      
+This tells JSIAdvTransparentPods that I have two DepthMask Shader meshes and their parent transform names.   
+JSIAdvTransparentPods will use the stock one when the user toggles stock overlay mode on and use the transparentpod one when the user has TransparentPods ON for that part.   
+   
+One other alternative configuration I can use is I can merge the two meshes for Transparent Pod mode. This might suit some parts depending on where you want transparency in stock mode and TransparentPod Mode.   
+Using our example again, We have a stock overlay with a wide cut-out (same as the first picture above) and use this for the stock overlay mode.   
+For our second overlay mesh we create a second mesh that fills the gaps between the first one and what we want visible for TransparentPod Mode. For Example:   
+![](http://i.imgur.com/pHkcyiA.png)   
+This mesh matches the gap in the stock overlay but still leaves the windows visible/transparent.   
+I export this mesh the same as before for my transparentPod mesh and add it to the Internal config file.   In this example the parent transform is called: CRY-5000Internal_JSIATP_DM_Addon_Overlay   
+But this time I make one change to the Part config file changing this variable:   
+**combineDepthMaskShaders = true**   
+This tells JSIAdvTransparentPods to use the mesh defined in field stockOverlayDepthMaskShaderTransform when the user toggles the stock overlay feature on, and it will Combine both the stockOverlayDepthMaskShaderTransform and the transparentPodDepthMaskShaderTransform together when TransparentPod ON/AUTO mode is on for the part.   
