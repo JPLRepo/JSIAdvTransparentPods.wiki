@@ -7,22 +7,23 @@ The changes from the old module have resulted in greater performance but still c
 The advantages of using this module over the stock overlay feature are:   
 * Any part/s with this module configured will ALWAYS show their IVA(unless the user toggles it to OFF or AUTO mode).   
 * Through the LoadedInactive setting, IVAs will show for ALL loaded parts that have JSIAdvTransparentPod module, not just the active vessel (stock feature only turns on all the IVAs on the active vessel). 
-* You can configure and swap shaders on the windows so they appear transparent or opaque and you can have window-like shaders and see the internals (stock feature does not allow this).   
+* You can configure and swap shaders on the windows so they appear transparent or opaque and you can have window-like shaders and see the internals (stock feature does not allow this).  
+* Internals are visible in the Editor (SPH/VAB), however due to the way cameras are setup in the editor the DepthMask Shader/meshes are disabled in the editor so for parts that have JSIAdvTransparentPods you will see the whole internal overlayed over the external when you turn TransparentPod = ON in the editors. 
 
 This module also comes with a config file located in /GameData/JSI/JSIAdvTransparentPods/Plugins/Config.cfg It has two global parameters:
 * **DebugLogging** - Will turn on some log debug messages if set to true (with a big performance hit).
 * **LoadedInactive** - If set to True it will turn on JSIAdvTransparentPod functionality for all loaded vessels (not just the active vessel). If set to False JSIAdvTransparentPod will only function on configured parts that are part of the active vessel. Planned development (future versions) - add a GUI to allow toggling of these parameters in game, but for now they must be set manually before starting the game.
 
 The module strictly speaking requires no configuration:   
-`   
+```   
 MODULE   
 {   
     name = JSIAdvTransparentPod   
 }   
-`   
+```   
 
 ModuleManager configuration (example):   
-`      
+```    
 @PART[CRY-0300Freezer]:FOR[DeepFreeze]:NEEDS[JSIAdvTransparentPods]       
 {         
 	MODULE         
@@ -30,7 +31,7 @@ ModuleManager configuration (example):
 		name = JSIAdvTransparentPod	         				
 	}         
 }         
-`   
+```   
 
 There are several optional parameters to control its auxiliary function -:   
 * **transparentTransforms** -- A '|'-separated list of transforms that need to have their shader changed. This list is empty by default, if you give no transform names, no shader flipping will be performed.   
