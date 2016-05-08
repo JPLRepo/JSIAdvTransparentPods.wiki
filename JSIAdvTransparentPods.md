@@ -34,12 +34,12 @@ ModuleManager configuration (example):
 ```   
 
 There are several optional parameters to control its auxiliary function -:   
-* **transparentTransforms** -- A '|'-separated list of transforms that need to have their shader changed. This list is empty by default, if you give no transform names, no shader flipping will be performed.   
+* **transparentTransforms** -- A '|'-separated list of transforms that need to have their shader changed. This list is empty by default, if you give no transform names, no shader flipping will be performed, See example TWO below for how to set up your model to support transparentTransforms such as windows correctly.    
 * **transparentShaderName** -- The shader to substitute. Defaults to "Transparent/Specular".   
 * **opaqueShaderName** -- Empty by default. If this is given, instead of restoring the original shaders when the pod needs to go to a non-transparent shader, the given named shader will be used.   
 * **restoreShadersOnIVA** -- Defaults to true. If true, shaders changed by transparentTransforms will be returned to original state when the user goes IVA. 
-* **transparentPodDepthMaskShaderTransform** * -- Empty by default. If this is given, instead of turning ALL meshes with DepthMask shader on and off in the Internal model, ONLY children of this Transform will have their DepthMask mesh shaders turned on and off when you toggle Transparent Pod setting on and off. When you Toggle the stock overlay feature on all the meshes in this transform (and it's children) will be disabled and re-enabled when you toggle the stock overlay feature off.   
-* **stockOverlayDepthMaskShaderTransform** * -- Empty by default. If this is given when you toggle the Stock Overlay feature on, all children with DepthMask shader of this Transform will be enabled. When you toggle the stock overlay feature off all children of this Transform will be disabled.   
+* **transparentPodDepthMaskShaderTransform** * -- Empty by default. If this is given, instead of turning ALL meshes with DepthMask shader on and off in the Internal model, ONLY children of this Transform will have their DepthMask mesh shaders turned on and off when you toggle Transparent Pod setting on and off. When you Toggle the stock overlay feature on all the meshes in this transform (and it's children) will be disabled and re-enabled when you toggle the stock overlay feature off. Make sure any model/mesh with DepthMask Shader is set to 'Kerbals' layer in unity.    
+* **stockOverlayDepthMaskShaderTransform** * -- Empty by default. If this is given when you toggle the Stock Overlay feature on, all children with DepthMask shader of this Transform will be enabled. When you toggle the stock overlay feature off all children of this Transform will be disabled. Make sure any model/mesh with DepthMask Shader is set to 'Kerbals' layer in unity.     
 * **disableLoadingInEditor** -- Defaults to false. If true, pod transparency is disabled in the VAB and SPH. Note that this can lead to odd looking parts in the editor, so it should not be used unless it provides a significant performance improvement.   
 * **transparentPodSetting** -- Defaults to 'ON'. Other valid options are 'OFF' and 'AUTO'. Controls the behavior of transparent pods in the editor and during flight; can be changed in the editor and in flight by right-clicking the part.   
 * **distanceToCameraThreshold** -- Defaults to 50 and a maximum range of 200. Determines the distance from the camera to an inactive vessel at which point RPM stops drawing the IVA.   
@@ -61,9 +61,9 @@ A capsule properly designed for transparency must fit these criteria:
 * You can specify transforms for internal windows in the transparentTransforms field and have their shaders swapped the same as the external windows.      
 * The transparentTransforms field needs to be specified, or the windows will not properly switch to opaque if the user turns OFF the Transparent Pod feature via the right-click menu.   
 * You need to add a copy of your external mesh onto your IVA with gaps in this mesh where you want your windows or where you want the user to see into your IVA from the outside. This mesh must be assigned the DepthShader in Unity 5 and exported as part of your IVA model.   
-* With two new variables, transparentPodDepthMaskShaderTransform and stockOverlayDepthMaskShaderTransform, you can create two seperate parent/children objects within your internal that have DepthMask shaders. See the details above for each field. With this ability you can say define a depthmask set of meshes parented by transparentPodDepthMaskShaderTransform that only have cut-outs where Windows are in your external model. This means the internal will only be visible through windows and when you toggle transparent pod mode on/off or the stock overlay mode on/off you will only ever be able to see through this depthmask meshes. If you define a set of meshes parented by stockOverlayDepthMaskShaderTransform then these meshes will be enabled/disabled when you turn the Stock Overlay feature on and off (and any meshes in transparentPodDepthMaskShaderTransform will be alternatively toggled on and off). This allows you to provide a more open-cut visible view into the Internal of the part when the user toggles the Stock Overlay feature on/off.   
+* With two new variables, transparentPodDepthMaskShaderTransform and stockOverlayDepthMaskShaderTransform, you can create two seperate parent/children objects within your internal that have DepthMask shaders. See the details above for each field. With this ability you can say define a depthmask set of meshes parented by transparentPodDepthMaskShaderTransform that only have cut-outs where Windows are in your external model. This means the internal will only be visible through windows and when you toggle transparent pod mode on/off or the stock overlay mode on/off you will only ever be able to see through this depthmask meshes. If you define a set of meshes parented by stockOverlayDepthMaskShaderTransform then these meshes will be enabled/disabled when you turn the Stock Overlay feature on and off (and any meshes in transparentPodDepthMaskShaderTransform will be alternatively toggled on and off). This allows you to provide a more open-cut visible view into the Internal of the part when the user toggles the Stock Overlay feature on/off.  Make sure any model/mesh with DepthMask Shader is set to 'Kerbals' layer in unity.    
 
-**Example:**   
+**Example ONE:**   
 A Part with a Stock (wide opening) DepthShader Overlay mesh.   
 ![](http://i.imgur.com/FJQSsPY.png)   
 This Overlay has a Parent Transform Name of: CRY-5000Internal_Stock_DM_Overlay 
@@ -161,4 +161,76 @@ This mesh matches the gap in the stock overlay but still leaves the windows visi
 I export this mesh the same as before for my transparentPod mesh and add it to the Internal config file.   In this example the parent transform is called: CRY-5000Internal_JSIATP_DM_Addon_Overlay   
 But this time I make one change to the Part config file changing this variable:   
 **combineDepthMaskShaders = true**   
-This tells JSIAdvTransparentPods to use the mesh defined in field stockOverlayDepthMaskShaderTransform when the user toggles the stock overlay feature on, and it will Combine both the stockOverlayDepthMaskShaderTransform and the transparentPodDepthMaskShaderTransform together when TransparentPod ON/AUTO mode is on for the part.   
+This tells JSIAdvTransparentPods to use the mesh defined in field stockOverlayDepthMaskShaderTransform when the user toggles the stock overlay feature on, and it will Combine both the stockOverlayDepthMaskShaderTransform and the transparentPodDepthMaskShaderTransform together when TransparentPod ON/AUTO mode is on for the part.    
+   
+**Example TWO:**   
+I want a part that has transparent windows in TransparentPod mode and a stock overlay depthmask shader mesh for when the user toggles stock overlay mode. First the pics:   
+Part in TransparentPod mode with TransparentPod setting ON - windows are transparent:   
+![](http://i.imgur.com/xcPh6Uy.png)   
+Part in TransparentPod mode with TransparentPod setting OFF - windows are opaque:   
+![](http://i.imgur.com/fh7Veea.png)   
+Part in Stock Overlay Mode:   
+![](http://i.imgur.com/6evqv0F.png)   
+
+How do I setup my models:   
+The setup for the Part external and the Part Internal Models are the same as previous example.   
+For the stock Overlay you create a mesh that has a depthshader assigned with a cut-out where you want the IVA to be visible in stock mode. Export this as a separate MU and define it in your Internal Model config file as per Example One as the stockOverlayDepthMaskShaderTransform.   
+![](http://i.imgur.com/VZqkI7c.png)   
+Create your second mesh with depthshader. It should cover Everything Except the Windows.   
+Add a mesh for your Windows - it's normals should be pointing OUTWARDS. It can be part of your DepthMask model for transparentPodDepthMaskShaderTransform, just make sure that you assign it an appropriate shader, NOT the Depthmask shader. So in our example the mesh looks like this:   
+![](http://i.imgur.com/dDlsVHG.png)     
+Our Objects in Unity look like this (note the Windows object which is my Windows mesh):   
+![](http://i.imgur.com/YXXAPZ8.png)   
+The Windows Mesh is assigned a Specular shader (I define the config file this transform and the Transparent Shader I want JSIAdvTransparentPods to swap it to when I toggle TransparentPod setting to ON, when I toggle TransparentPod setting to OFF the default (Specular) shader I define in Unity is used.   
+![](http://i.imgur.com/3NDvEEp.png)   
+I then export this as a TransparentPod mu file and define it to the transparentPodDepthMaskShaderTransform field in the config file. Finally I define the transform for my Windows and the transparent shader to use on the windows.   
+The first part of my InternalModel Config file:   
+```
+INTERNAL
+{
+	name = rangerInternal
+	MODEL
+	{
+		model = Endurance/Assets/ranger_internals
+		texture = ranger_IVA_1, Endurance/Assets/ranger_IVA_1
+		texture = ranger_IVA_2, Endurance/Assets/ranger_IVA_2
+		texture = grey_1, Endurance/Assets/grey_1
+		//texture = floral_white, Endurance/Assets/floral_white
+		//texture = chrome_white, Endurance/Assets/chrome_white
+		texture = black_1, Endurance/Assets/black_1
+		texture = orange_1, Endurance/Assets/orange_1
+		//scale = 1, 1, 1
+	}
+	MODEL
+	{
+		model = Endurance/Assets/RangerIVA_stock_DM_overlay
+	}
+        ..... etc .....
+```
+By defining the stock overlay in the internal model config file it will always be there even if the user does not install JSIAdvTransparentPods.   
+And I define a separate JSIAdvTransparentPods Module Manager config file to add my JSIAdvTransparentPods settings:   
+```
+@PART[ENrangerBody]:FOR[Endurance]:NEEDS[JSIAdvTransparentPods]
+{	
+	@MODULE[ENrangerBody]	
+	MODULE
+	{
+		name = JSIAdvTransparentPod		
+		transparentTransforms = Windows
+		transparentShaderName = KSP/Alpha/Translucent Specular
+		transparentPodDepthMaskShaderTransform = RangerIVA_transparentpod_DM_overlay
+		stockOverlayDepthMaskShaderTransform = RangerIVA_stock_DM_overlay
+		combineDepthMaskShaders = false
+	}
+}
+
+@INTERNAL[rangerInternal]:FOR[Endurance]:NEEDS[JSIAdvTransparentPods]
+{	
+	MODEL
+	{		
+		model = Endurance/Assets/RangerIVA_transparentpod_DM_overlay
+	}
+}
+```
+
+  
