@@ -66,10 +66,11 @@ A capsule properly designed for transparency must fit these criteria:
 **Example ONE:**   
 A Part with a Stock (wide opening) DepthShader Overlay mesh.   
 ![](http://i.imgur.com/FJQSsPY.png)   
-This Overlay has a Parent Transform Name of: CRY-5000Internal_Stock_DM_Overlay 
-This Overlay can be exported as Part of the Internal Model and no further config file is required for this Overlay to operate as a stock and transparent pod overlay.   
+This Overlay has a Parent Transform Name of: CRY-5000Internal_Stock_DM_Overlay  
+This Overlay can be exported as Part of the Internal Model and no further config file is required for this Overlay to operate as a stock and transparent pod overlay.  
+       
 You can also export this Overlay as a Separate Mu file model. In this case it has been given the same name as the parent transform:CRY-5000Internal_Stock_DM_Overlay   
-In the config file you can specify it as a second model for the internal config file:
+In the config file you can specify it as a second model for the internal config file:   
 ```
 INTERNAL
 {
@@ -132,8 +133,9 @@ I can export this as a separate model and add it as a second Overlay to the Inte
 }
 ```     
    
-In this way I will have my Internal model, a OVerlay for Stock processing and an overlay for TransparentPods Processing.    
-In the Part Config File where I specify the JSIAdvTransparentPods partmodule I add the parameters like this:   
+In this way I will have my Internal model, an Overlay for Stock processing and an overlay for TransparentPods Processing.   
+    
+In the Part Config File where I specify the JSIAdvTransparentPods partmodule I add the parameters like this. Note in this Example a Module Manager Config file has been created to only add JSIAdvTransparentPod partmodule to my part if JSIAdvTransparentPods is installed:     
 ```
 @PART[CRY-5000Freezer]:FOR[PlanetarySurfaceStructures]:NEEDS[JSIAdvTransparentPods]
 {	
@@ -141,7 +143,7 @@ In the Part Config File where I specify the JSIAdvTransparentPods partmodule I a
 	MODULE
 	{
 		name = JSIAdvTransparentPod
-        transparentPodSetting = OFF
+                transparentPodSetting = OFF
 		transparentTransforms = windowLeft|windowRight
 		transparentShaderName = KSP/Alpha/Translucent Specular
 		transparentPodDepthMaskShaderTransform = CRY-5000Internal_JSIATP_DM_Overlay	
@@ -149,11 +151,12 @@ In the Part Config File where I specify the JSIAdvTransparentPods partmodule I a
 		combineDepthMaskShaders = false
 	}
 }
-```      
+```    
+     
 This tells JSIAdvTransparentPods that I have two DepthMask Shader meshes and their parent transform names.   
-JSIAdvTransparentPods will use the stock one when the user toggles stock overlay mode on and use the transparentpod one when the user has TransparentPods ON for that part.   
+JSIAdvTransparentPods will use the stock one when the user toggles stock overlay mode on and use the transparentpod one when the user has TransparentPods ON for that part. combineDepthMaskShaders = false tells JSIAdvTransparenPods that these two overlay meshes are stand-alone and operate separate from each other.      
    
-One other alternative configuration I can use is I can merge the two meshes for Transparent Pod mode. This might suit some parts depending on where you want transparency in stock mode and TransparentPod Mode.   
+One other alternative configuration is to create two meshes that merge together for Transparent Pod mode. This might suit some parts depending on where you want transparency in stock mode and TransparentPod Mode.   
 Using our example again, We have a stock overlay with a wide cut-out (same as the first picture above) and use this for the stock overlay mode.   
 For our second overlay mesh we create a second mesh that fills the gaps between the first one and what we want visible for TransparentPod Mode. For Example:   
 ![](http://i.imgur.com/pHkcyiA.png)   
